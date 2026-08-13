@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI协作方法论 · 全员必读</title>
+    <style>
+        /* ===== 基础重置 & 苹果风格 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 60px 72px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ===== 排版 ===== */
+        h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            color: #1d1d1f;
+        }
+
+        .subhead {
+            font-size: 20px;
+            font-weight: 400;
+            color: #6e6e73;
+            margin-top: 4px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e5e5ea;
+            padding-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-top: 48px;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        h3 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 6px;
+            color: #1d1d1f;
+        }
+
+        h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 4px;
+            color: #1d1d1f;
+        }
+
+        p {
+            font-size: 17px;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+        }
+
+        ul,
+        ol {
+            font-size: 17px;
+            color: #1d1d1f;
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .text-muted {
+            color: #6e6e73;
+        }
+
+        .text-small {
+            font-size: 15px;
+        }
+
+        /* ===== 提示块 ===== */
+        .callout {
+            background: #f8f8fa;
+            border-left: 4px solid #0071e3;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .callout.warning {
+            border-left-color: #ff9f0a;
+            background: #fef9f0;
+        }
+
+        .callout.danger {
+            border-left-color: #ff3b30;
+            background: #fef5f5;
+        }
+
+        .callout.success {
+            border-left-color: #34c759;
+            background: #f5fcf7;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout strong {
+            color: #1d1d1f;
+        }
+
+        /* ===== 卡片 ===== */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 20px 0 28px;
+        }
+
+        .card-item {
+            background: #f8f8fa;
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+
+        .card-item .label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #6e6e73;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .card-item .title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-item p {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .card-item .old {
+            color: #8e8e93;
+            text-decoration: line-through;
+            font-size: 15px;
+        }
+
+        .card-item .new {
+            color: #1d1d1f;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .card-item .divider {
+            margin: 6px 0 8px;
+            border: 0;
+            border-top: 1px solid #e5e5ea;
+        }
+
+        /* ===== 对比 ===== */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0 24px;
+        }
+
+        .compare-col {
+            background: #f8f8fa;
+            border-radius: 16px;
+            padding: 16px 20px;
+        }
+
+        .compare-col.bad {
+            background: #fef5f5;
+            border: 1px solid #ffd1d1;
+        }
+
+        .compare-col.good {
+            background: #f5fcf7;
+            border: 1px solid #c8f0d4;
+        }
+
+        .compare-col .tag {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #e5e5ea;
+            color: #6e6e73;
+            margin-bottom: 8px;
+        }
+
+        .compare-col.bad .tag {
+            background: #ffd1d1;
+            color: #b82020;
+        }
+
+        .compare-col.good .tag {
+            background: #c8f0d4;
+            color: #1e7a3a;
+        }
+
+        .compare-col p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        .compare-col .example {
+            font-size: 14px;
+            color: #6e6e73;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        /* ===== 表格 ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0 28px;
+            border-radius: 16px;
+            border: 1px solid #e5e5ea;
+        }
+
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .table-wrap th {
+            background: #f8f8fa;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e5ea;
+            font-size: 14px;
+            color: #6e6e73;
+            letter-spacing: 0.02em;
+        }
+
+        .table-wrap td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f2;
+            vertical-align: top;
+        }
+
+        .table-wrap tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .table-wrap .badge {
+            display: inline-block;
+            background: #ffd1d1;
+            color: #b82020;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 0 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* ===== 速查表 ===== */
+        .cheat-sheet {
+            background: #f8f8fa;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 20px 0 28px;
+        }
+
+        .cheat-sheet .row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e5ea;
+            font-size: 15px;
+        }
+
+        .cheat-sheet .row:last-child {
+            border-bottom: 0;
+        }
+
+        .cheat-sheet .num {
+            font-weight: 600;
+            color: #0071e3;
+            width: 28px;
+            flex-shrink: 0;
+        }
+
+        .cheat-sheet .action {
+            font-weight: 500;
+            width: 100px;
+            flex-shrink: 0;
+            color: #1d1d1f;
+        }
+
+        .cheat-sheet .chant {
+            color: #1d1d1f;
+        }
+
+        .cheat-sheet .chant code {
+            background: #e5e5ea;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1d1d1f;
+            font-family: inherit;
+        }
+
+        /* ===== 代码块 ===== */
+        .code-block {
+            background: #1d1d1f;
+            color: #f5f5f7;
+            border-radius: 14px;
+            padding: 20px 24px;
+            font-family: "SF Mono", "Menlo", monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-x: auto;
+            margin: 16px 0 20px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .code-block .comment {
+            color: #8e8e93;
+        }
+
+        /* ===== 自测题 ===== */
+        .quiz {
+            background: #f0f7ff;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin: 24px 0 28px;
+            border: 1px solid #d4e6ff;
+        }
+
+        .quiz .q {
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .quiz .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+
+        .quiz .option .letter {
+            font-weight: 600;
+            color: #0071e3;
+            width: 24px;
+            flex-shrink: 0;
+        }
+
+        .quiz .answer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #d4e6ff;
+            font-weight: 500;
+            color: #1d1d1f;
+        }
+
+        .quiz .answer span {
+            background: #0071e3;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 6px;
+        }
+
+        /* ===== 最终引用 ===== */
+        .final-quote {
+            background: #f8f8fa;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 500;
+            color: #1d1d1f;
+            line-height: 1.5;
+        }
+
+        .final-quote .highlight {
+            color: #0071e3;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 32px 24px;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 30px;
+            }
+            .subhead {
+                font-size: 17px;
+            }
+            h2 {
+                font-size: 22px;
+                margin-top: 36px;
+            }
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+            .cheat-sheet .row {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .cheat-sheet .action {
+                width: auto;
+            }
+            .table-wrap table {
+                font-size: 14px;
+            }
+            .table-wrap th,
+            .table-wrap td {
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 10px;
+            }
+            .container {
+                padding: 24px 16px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .callout,
+            .card-item,
+            .cheat-sheet,
+            .quiz,
+            .final-quote {
+                padding: 16px;
+            }
+            .code-block {
+                font-size: 13px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 标题 ===== -->
+        <h1>AI 协作方法论</h1>
+        <div class="subhead">从「问得好」到「用得好」· 全员必读</div>
+
+        <!-- ===== 目录 ===== -->
+        <h2>目录</h2>
+        <ul>
+            <li>一、先做一道自测题——看看你在哪一层</li>
+            <li>二、核心认知——用AI之前，先建立这6个心法</li>
+            <li>三、四步工作法——从“问”到“用”的完整流程</li>
+            <li>四、七个“不要做”——避坑指南</li>
+            <li>五、进阶技巧——如何让AI越用越懂你</li>
+            <li>六、速查表——贴墙上的“一句话指南”</li>
+        </ul>
+
+        <!-- ===== 一、自测题 ===== -->
+        <h2>一、先做一道自测题</h2>
+        <p>请诚实地回答：以下哪种行为更像你？</p>
+
+        <div class="quiz">
+            <div class="option"><span class="letter">A.</span> 把需求写得清清楚楚，希望AI一次性给出完美答案，直接复制使用。</div>
+            <div class="option"><span class="letter">B.</span> 知道AI的初稿肯定有瑕疵，会通过多轮对话不断打磨、迭代优化，最终得出高质量结果——可能是三五轮，也可能是几十轮，直到满意为止。</div>
+            <div class="answer"><span>答案</span> 选B。A是“传统思维”：把AI当搜索引擎，问完就等结果。B是“AI思维”：把AI当合伙人，通过对话迭代出精品。如果你选了A，这篇文档就是帮你从A走到B的。</div>
+        </div>
+
+        <!-- ===== 二、核心认知 ===== -->
+        <h2>二、核心认知——用AI之前，先建立这6个心法</h2>
+        <p style="color:#6e6e73;margin-bottom:20px;">方法论是“招式”，认知是“内功”。没有内功，招式打出去也是软绵绵的。</p>
+
+        <div class="card-grid">
+
+            <div class="card-item">
+                <div class="label">认知一</div>
+                <div class="title">从“执行者”转变为“指挥家”</div>
+                <div class="old">旧想法：我的价值在于“把事情做出来”（写文案、做表格、查资料）。</div>
+                <div class="new">新想法：我的价值在于“定义目标”和“把关质量”。AI是庞大的交响乐团，你是指挥家。你不需要会吹拉弹唱，但你要能听出来哪里跑调了。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么落地：接受“动脑比动手累”。以前加班是因为“做”得累；以后加班是因为“想”和“判断”得累。如果你觉得用了AI更轻松，说明你没在“指挥”，你还在当“乐手”。</p>
+            </div>
+
+            <div class="card-item">
+                <div class="label">认知二</div>
+                <div class="title">拥抱“60分的初稿”，接受“渐进式完美”</div>
+                <div class="old">旧想法：我要把需求想得万无一失，再交给AI，一次性出完美结果。</div>
+                <div class="new">新想法：AI不懂读心术，第一版大概率是平庸甚至错误的。高手和普通人的区别，不在于谁问得准，而在于谁迭代得快。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么落地：哪怕脑子里一团浆糊，也先丢给AI问一嘴。拿到一个“很烂但很全”的骨架，在此基础上修改，永远比对着空白文档憋大招快10倍。完美是“骂”AI骂出来的，不是设计出来的。</p>
+            </div>
+
+            <div class="card-item">
+                <div class="label">认知三</div>
+                <div class="title">AI永远“不可靠”——必须建立“质疑本能”</div>
+                <div class="old">旧想法：AI给的东西逻辑通顺、数据确凿，看着挺靠谱。</div>
+                <div class="new">新想法：AI会极其自信地胡说八道。特别是数据、法规、人名、出处，它可能是在“一本正经地编”。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么落地：拿到AI的方案，默认先找茬。脑子里永远绷着一根弦：“它在哪一点上可能骗了我？”涉及事实类信息，必须要求AI提供出处，或者自己去官方渠道验证。</p>
+            </div>
+
+            <div class="card-item">
+                <div class="label">认知四</div>
+                <div class="title">你的“常识”是稀缺资源——必须喂给AI</div>
+                <div class="old">旧想法：AI什么都知道，我直接问就行了。</div>
+                <div class="new">新想法：AI知道全世界的“公共知识”，但完全不知道我们公司的“内幕”——比如公司近期的业务重心、竞品刚打过的价格战、某个产品的特殊优势。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么落地：你越觉得“这是常识啊，AI应该懂”，AI越不懂。要想方案“接地气”，你必须把自己脑子里的“公司私域情报”主动喂进去。你喂的料越足，AI出的方案越准。</p>
+            </div>
+
+            <div class="card-item">
+                <div class="label">认知五</div>
+                <div class="title">把AI当“磨刀石”，别当“复读机”</div>
+                <div class="old">旧想法：AI是回答问题的。</div>
+                <div class="new">新想法：AI是帮你思考的。如果你问的问题，自己脑子里早有标准答案，那AI只是在当复读机。只有当你问的问题你没有答案、甚至不知道怎么拆解时，AI才在真正帮你成长。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么检验：如果你把AI给的答案复制出去，丝毫没动脑，那这次使用是“透支”AI；如果你看了AI的答案后拍大腿说“原来还能这么拆”，那这次使用是“投资”自己。</p>
+            </div>
+
+            <div class="card-item">
+                <div class="label">认知六</div>
+                <div class="title">用“规则”代替“指令”</div>
+                <div class="old">旧想法：像教新员工一样，一步步告诉AI第一步干嘛、第二步干嘛。</div>
+                <div class="new">新想法：不要写“请按1-2-3-4的顺序写文案”，要写“我们的底线是合规，目标是转化率，受众是注重健康的妈妈，请开始你的创作”。</div>
+                <hr class="divider" />
+                <p style="font-size:15px;color:#6e6e73;">怎么落地：限制越少，AI越平庸；边界越清晰，AI越惊艳。</p>
+            </div>
+
+        </div>
+
+        <!-- ===== 三、四步工作法 ===== -->
+        <h2>三、四步工作法——从“问”到“用”的完整流程</h2>
+
+        <h3>第一步：定义意图（人类主导）</h3>
+        <p><strong>做什么：</strong>明确告诉AI“我们要达成什么”，而不是“具体怎么做”。</p>
+        <p><strong>核心原则：</strong>给目标，不给步骤。</p>
+
+        <div class="compare-grid">
+            <div class="compare-col bad">
+                <div class="tag">❌ 错误示范</div>
+                <p>“帮我写一篇800字的护眼灯文案，包含产品参数、价格、用户评价。”</p>
+                <div class="example">你给的“步骤”限制了AI的“判断”。给目标，AI会自己找最优路径；给步骤，AI只能按你的老路子走。</div>
+            </div>
+            <div class="compare-col good">
+                <div class="tag">✅ 正确示范</div>
+                <p>“我要让一个正在为孩子选护眼灯的家长，在看完内容后产生‘这个品牌值得信赖’的感觉，并愿意点击购买。”</p>
+                <div class="example">给目标，AI会自己找最优路径。</div>
+            </div>
+        </div>
+
+        <h3>第二步：构建信息环境（人机协作）</h3>
+        <p><strong>做什么：</strong>把AI需要知道的一切背景信息，系统性地提供给AI。</p>
+        <p><strong>核心原则：</strong>AI不做无米之炊。</p>
+
+        <p><strong>信息清单模板：</strong></p>
+        <ul>
+            <li>公司背景：我们是谁、做什么、规模多大</li>
+            <li>产品/服务信息：核心卖点、差异化优势、资质认证</li>
+            <li>目标受众：谁在用、他们关心什么、痛点是什么</li>
+            <li>竞争对手：谁在跟我们抢、他们怎么说</li>
+            <li>约束条件：预算、时间、渠道、合规要求</li>
+        </ul>
+
+        <div class="callout warning">
+            <p><strong>⚠️ 特别提醒：</strong>这一步绝对不能省。你给的背景信息越完整，AI的方案就越落地。反之，AI只能给你“百度百科式”的通用回答。</p>
+        </div>
+
+        <h3>第三步：分阶段执行（AI主力 + 人类把关）</h3>
+        <p><strong>做什么：</strong>把大目标拆成小任务，让AI分批完成，每完成一批由人类审阅。</p>
+        <p><strong>核心原则：</strong>分离“规划”与“执行”。</p>
+
+        <p><strong>为什么不能一次性给大任务？</strong></p>
+        <p>这是大模型的物理瓶颈，和你的提问技巧无关：</p>
+        <ul>
+            <li><strong>“中间迷失”效应</strong>：AI对长篇内容的开头和结尾关注度高，中间部分会“视而不见”，导致前后不一致</li>
+            <li><strong>规划与执行互相干扰</strong>：AI一边构思宏大战略（抽象思维），一边抠字眼写文案（具象思维），两头都不讨好</li>
+            <li><strong>错误累加</strong>：AI一旦在前面犯了个小错，后面的内容全部在错误的基础上继续编，且不会自我纠正</li>
+        </ul>
+
+        <div class="callout success">
+            <p><strong>正确做法：</strong>把大任务拆成3-5个小任务，分轮完成。</p>
+            <p style="margin-top:8px;"><strong>示例：</strong>做“全平台营销方案”</p>
+            <ul style="margin-top:4px;font-size:16px;">
+                <li><strong>第一轮（定方向）：</strong>“只做战略定位，帮我们确定儿童台灯下半年最大的增量机会点。”——确认AI方向对不对</li>
+                <li><strong>第二轮（定策略）：</strong>“基于第一轮的机会点，只做小红书平台的内容主题规划。”——确认AI策略合不合适</li>
+                <li><strong>第三轮（定执行）：</strong>“基于第二轮的主题，写3篇具体的种草笔记框架。”——确认AI写得有没有灵魂</li>
+            </ul>
+            <p style="margin-top:8px;font-size:15px;color:#6e6e73;">好处：每一轮你都可以“纠偏”，确保方向正确后再往下走。而不是等AI写了5000字才发现全偏了。</p>
+        </div>
+
+        <h3>第四步：建立反馈闭环（系统化）</h3>
+        <p><strong>做什么：</strong>不只关注单次任务的结果，更关注<strong>如何让下一次做得更好</strong>。</p>
+        <p><strong>核心原则：</strong>设计反馈闭环，而非单次指令。</p>
+
+        <p><strong>实操方法：</strong></p>
+        <ul>
+            <li><strong>每次任务结束后加一问：</strong>“这次过程中，我提供的信息有哪些不足？下次我应该提前准备什么？”</li>
+            <li><strong>建立模板库：</strong>把成功的提问方式沉淀为可复用的模板</li>
+            <li><strong>记录决策：</strong>记下“为什么选了这个方案而不是那个”，下次直接复用</li>
+        </ul>
+
+        <!-- ===== 四、七个不要做 ===== -->
+        <h2>四、七个“不要做”——避坑指南</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:18%;">编号</th>
+                        <th style="width:27%;">禁忌</th>
+                        <th style="width:30%;">为什么</th>
+                        <th style="width:25%;">正确做法</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><span class="badge">❌</span> 不能一次性给大任务</td>
+                        <td>AI会“中间迷失”，前后不一致</td>
+                        <td>拆成3-5步，分批完成，逐轮确认</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><span class="badge">❌</span> 不能预设立场</td>
+                        <td>AI会“谄媚”，顺着你的话说</td>
+                        <td>提问时保持中立，不给“我觉得应该是……”这类引导</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><span class="badge">❌</span> 不能不验证就直接用</td>
+                        <td>AI幻觉是常态，不是意外</td>
+                        <td>核对数字、年份、人名、法条编号，要求AI提供出处</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><span class="badge">❌</span> 不能不设边界</td>
+                        <td>AI会过度设计，塞一堆没用的</td>
+                        <td>明确输出长度、格式，更关键的是明确“不要做什么”</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><span class="badge">❌</span> 不能把整个思考外包</td>
+                        <td>AI放大你的盲区，不消除它</td>
+                        <td>你负责判断方向和把关质量，AI负责执行</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><span class="badge">❌</span> 不能让AI做精确引用</td>
+                        <td>AI没有“记忆自检”能力，只会“编”</td>
+                        <td>合同条款、论文原文必须对照原始文档</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><span class="badge">❌</span> 不能让AI做重大决策</td>
+                        <td>它是语言模型，不是专家</td>
+                        <td>医疗、法律、财务决策绝对不能轻信AI</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout danger">
+            <p><strong>一句话总结：</strong>AI是“天才但爱吹牛的实习生”——可以重用，必须严查，绝不放手不管。</p>
+        </div>
+
+        <!-- ===== 五、进阶技巧 ===== -->
+        <h2>五、进阶技巧——如何让AI越用越懂你</h2>
+
+        <h3>你现在的习惯（基础做法）</h3>
+        <p>每次开新对话，都重新打一遍背景：</p>
+        <p style="color:#6e6e73;font-style:italic;padding-left:20px;">“我们公司是做护眼灯的，有10款产品，主打国标AA级……”</p>
+        <p>然后过两天换了个任务，又打一遍：</p>
+        <p style="color:#6e6e73;font-style:italic;padding-left:20px;">“我们公司是做护眼灯的，有10款产品……（又打一遍）”</p>
+        <p><strong>累不累？</strong>而且每次打得还不完全一样，AI收到的信息时多时少，输出质量不稳定。</p>
+
+        <h3>进阶做法：建一个“信息库”，直接复制粘贴</h3>
+
+        <p><strong>第一步：建一份文档（记事本/Word/飞书都可以）</strong></p>
+        <p>把下面这些内容写好，命名为“我的AI信息库”：</p>
+
+        <div class="code-block">
+            <span class="comment">=== 公司背景 ===</span>
+            公司名称：XX照明科技有限公司
+            主营产品：护眼台灯、儿童房整体照明
+            年规模：约2亿
+            品牌定位：专注光健康12年
+
+            <span class="comment">=== 产品核心卖点 ===</span>
+            - 全部符合国家AA级照度标准
+            - 12年长效质保（同行普遍1-3年）
+            - 无蓝光危害、无频闪
+            - 10款产品，覆盖199-1999元
+
+            <span class="comment">=== 目标用户 ===</span>
+            - 核心人群：3-12岁孩子的家长（妈妈为主）
+            - 痛点：担心孩子近视、不知道怎么选灯
+            - 决策因素：安全性 &gt; 品牌口碑 &gt; 价格
+
+            <span class="comment">=== 常用平台 ===</span>
+            小红书、天猫、京东、抖音
+        </div>
+
+        <p><strong>第二步：每次开新对话时，先粘贴信息库，再发任务</strong></p>
+        <p>不需要重新打字，直接全选复制粘贴。耗时10秒。</p>
+
+        <p><strong>第三步：有新信息就更新</strong></p>
+        <p>比如公司出了新品，直接在信息库里加一行，下次自动包含。</p>
+
+        <div class="callout success">
+            <p><strong>就这么简单。</strong>不是什么复杂的“系统”，就是一个<strong>文档 + 复制粘贴</strong>的习惯。</p>
+        </div>
+
+        <!-- ===== 六、速查表 ===== -->
+        <h2>六、速查表——贴墙上的“一句话指南”</h2>
+
+        <div class="cheat-sheet">
+            <div class="row"><span class="num">1</span><span class="action">定义意图</span><span class="chant">“我要达成的最终结果是[XXX]，不要给我步骤，告诉我达成它需要攻克哪几个关键板块。”</span></div>
+            <div class="row"><span class="num">2</span><span class="action">构建信息环境</span><span class="chant">“我们公司是[背景]，产品有[优势]，目标是[受众]。基于这些信息……”</span></div>
+            <div class="row"><span class="num">3</span><span class="action">分阶段执行</span><span class="chant">“先完成第一部分，我确认后再继续下一部分。”</span></div>
+            <div class="row"><span class="num">4</span><span class="action">建立闭环</span><span class="chant">“这次有什么信息我本应提前给你？下次我该怎么改进？”</span></div>
+            <div class="row"><span class="num">—</span><span class="action">每次必做</span><span class="chant">把“信息库”先粘贴进去，再发任务。</span></div>
+        </div>
+
+        <!-- ===== 最后一句 ===== -->
+        <div class="final-quote">
+            <p style="margin-bottom:6px;">别把AI当百度（搜一下就完）。</p>
+            <p style="margin-bottom:6px;">别把AI当实习生（反复教它怎么做）。</p>
+            <p style="margin-bottom:0;">把AI当 <span class="highlight">一个新的合伙人</span> —— 你负责定义目标、提供信息、把关质量，它负责执行。</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
